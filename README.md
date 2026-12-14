@@ -2,7 +2,7 @@
 
 Generate bilingual (EN/CN) custody calendars from any US school district calendar, using **Texas Family Code [§153.312](https://statutes.capitol.texas.gov/?tab=1&code=FA&chapter=FA.153&artSec=153.312) / [§153.313](https://statutes.capitol.texas.gov/?tab=1&code=FA&chapter=FA.153&artSec=153.312) / [§153.314](https://statutes.capitol.texas.gov/?tab=1&code=FA&chapter=FA.153&artSec=153.312)** custody rules. Supports both **SPO** (Standard Possession Order) and **ESPO** (Extended SPO) modes.
 
-**Live demo: https://hanyunfan.github.io/hermes/school-calendar-portal/**
+**Live demo: https://hanyunfan.github.io/school-calendar-portal/**
 
 **Core innovation: interval-based calculation — pre-computes custody intervals upfront, O(log n) query. No day-by-day iteration.**
 
@@ -102,7 +102,7 @@ python scripts/main.py
 python scripts/main.py --address "900 Round Rock Blvd, Round Rock, TX" --district "Round Rock ISD" --debug
 ```
 
-The output HTML is written to `index.html` and served by GitHub Pages at the repo root (`school-calendar-portal/index.html`). The live demo is at https://hanyunfan.github.io/hermes/school-calendar-portal/.
+The output HTML is written to `index.html` at the repo root and served by GitHub Pages. The live demo is at https://hanyunfan.github.io/school-calendar-portal/.
 
 ---
 
@@ -317,7 +317,7 @@ git push origin main
 ```
 
 GitHub Pages will redeploy automatically at:
-**https://hanyunfan.github.io/hermes/school-calendar-portal/**
+**https://hanyunfan.github.io/school-calendar-portal/**
 
 ### Notes
 

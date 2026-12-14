@@ -1,6 +1,6 @@
 # Custody Calendar Generator — System Specification (v3)
 
-> **Live demo: https://hanyunfan.github.io/hermes/school-calendar-portal/**
+> **Live demo: https://hanyunfan.github.io/school-calendar-portal/**
 
 ## 1. Core Purpose
 
