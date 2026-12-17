@@ -1,5 +1,5 @@
 {
-  "count": 268,
+  "count": 399,
   "intervals": [
     {
       "start": "2025-08-13",
@@ -1606,6 +1606,792 @@
     {
       "start": "2027-07-01",
       "end": "2027-07-30",
+      "custodian": "dad",
+      "reason": "summer_dad_30_days"
+    },
+    {
+      "start": "2027-07-31",
+      "end": "2027-08-17",
+      "custodian": "mom",
+      "reason": "summer_mom_after_dad"
+    },
+    {
+      "start": "2027-08-18",
+      "end": "2027-08-18",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-08-19",
+      "end": "2027-08-19",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-08-20",
+      "end": "2027-08-22",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2027-08-23",
+      "end": "2027-08-25",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-08-26",
+      "end": "2027-08-26",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-08-27",
+      "end": "2027-08-27",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-08-28",
+      "end": "2027-08-29",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2027-08-30",
+      "end": "2027-09-01",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-09-02",
+      "end": "2027-09-02",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-09-03",
+      "end": "2027-09-05",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2027-09-06",
+      "end": "2027-09-06",
+      "custodian": "dad",
+      "reason": "noschool_day"
+    },
+    {
+      "start": "2027-09-07",
+      "end": "2027-09-08",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-09-09",
+      "end": "2027-09-09",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-09-10",
+      "end": "2027-09-10",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-09-11",
+      "end": "2027-09-12",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2027-09-13",
+      "end": "2027-09-15",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-09-16",
+      "end": "2027-09-16",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-09-17",
+      "end": "2027-09-19",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2027-09-20",
+      "end": "2027-09-20",
+      "custodian": "dad",
+      "reason": "noschool_day"
+    },
+    {
+      "start": "2027-09-21",
+      "end": "2027-09-22",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-09-23",
+      "end": "2027-09-23",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-09-24",
+      "end": "2027-09-24",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-09-25",
+      "end": "2027-09-26",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2027-09-27",
+      "end": "2027-09-29",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-09-30",
+      "end": "2027-09-30",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-10-01",
+      "end": "2027-10-03",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2027-10-04",
+      "end": "2027-10-06",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-10-07",
+      "end": "2027-10-07",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-10-08",
+      "end": "2027-10-11",
+      "custodian": "dad",
+      "reason": "noschool_day"
+    },
+    {
+      "start": "2027-10-12",
+      "end": "2027-10-13",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-10-14",
+      "end": "2027-10-14",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-10-15",
+      "end": "2027-10-17",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2027-10-18",
+      "end": "2027-10-20",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-10-21",
+      "end": "2027-10-21",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-10-22",
+      "end": "2027-10-22",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-10-23",
+      "end": "2027-10-24",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2027-10-25",
+      "end": "2027-10-27",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-10-28",
+      "end": "2027-10-28",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-10-29",
+      "end": "2027-10-31",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2027-11-01",
+      "end": "2027-11-01",
+      "custodian": "dad",
+      "reason": "noschool_day"
+    },
+    {
+      "start": "2027-11-02",
+      "end": "2027-11-03",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-11-04",
+      "end": "2027-11-04",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-11-05",
+      "end": "2027-11-07",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2027-11-08",
+      "end": "2027-11-10",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-11-11",
+      "end": "2027-11-11",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-11-12",
+      "end": "2027-11-12",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-11-13",
+      "end": "2027-11-14",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2027-11-15",
+      "end": "2027-11-17",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-11-18",
+      "end": "2027-11-18",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-11-19",
+      "end": "2027-11-28",
+      "custodian": "dad",
+      "reason": "thanksgiving"
+    },
+    {
+      "start": "2027-11-29",
+      "end": "2027-12-01",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-12-02",
+      "end": "2027-12-02",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-12-03",
+      "end": "2027-12-05",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2027-12-06",
+      "end": "2027-12-08",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-12-09",
+      "end": "2027-12-09",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2027-12-10",
+      "end": "2027-12-10",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-12-11",
+      "end": "2027-12-12",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2027-12-13",
+      "end": "2027-12-15",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2027-12-16",
+      "end": "2027-12-28",
+      "custodian": "mom",
+      "reason": "christmas_first_half"
+    },
+    {
+      "start": "2027-12-29",
+      "end": "2028-01-03",
+      "custodian": "dad",
+      "reason": "christmas_second_half"
+    },
+    {
+      "start": "2028-01-04",
+      "end": "2028-01-05",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-01-06",
+      "end": "2028-01-06",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-01-07",
+      "end": "2028-01-09",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2028-01-10",
+      "end": "2028-01-12",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-01-13",
+      "end": "2028-01-13",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-01-14",
+      "end": "2028-01-14",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-01-15",
+      "end": "2028-01-16",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2028-01-17",
+      "end": "2028-01-17",
+      "custodian": "mom",
+      "reason": "noschool_day"
+    },
+    {
+      "start": "2028-01-18",
+      "end": "2028-01-19",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-01-20",
+      "end": "2028-01-20",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-01-21",
+      "end": "2028-01-23",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2028-01-24",
+      "end": "2028-01-26",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-01-27",
+      "end": "2028-01-27",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-01-28",
+      "end": "2028-01-28",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-01-29",
+      "end": "2028-01-30",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2028-01-31",
+      "end": "2028-02-02",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-02-03",
+      "end": "2028-02-03",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-02-04",
+      "end": "2028-02-06",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2028-02-07",
+      "end": "2028-02-09",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-02-10",
+      "end": "2028-02-10",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-02-11",
+      "end": "2028-02-11",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-02-12",
+      "end": "2028-02-13",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2028-02-14",
+      "end": "2028-02-16",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-02-17",
+      "end": "2028-02-17",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-02-18",
+      "end": "2028-02-21",
+      "custodian": "dad",
+      "reason": "noschool_day"
+    },
+    {
+      "start": "2028-02-22",
+      "end": "2028-02-23",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-02-24",
+      "end": "2028-02-24",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-02-25",
+      "end": "2028-02-25",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-02-26",
+      "end": "2028-02-27",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2028-02-28",
+      "end": "2028-03-01",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-03-02",
+      "end": "2028-03-02",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-03-03",
+      "end": "2028-03-05",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2028-03-06",
+      "end": "2028-03-08",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-03-09",
+      "end": "2028-03-09",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-03-10",
+      "end": "2028-03-20",
+      "custodian": "dad",
+      "reason": "spring_break"
+    },
+    {
+      "start": "2028-03-21",
+      "end": "2028-03-22",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-03-23",
+      "end": "2028-03-23",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-03-24",
+      "end": "2028-03-24",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-03-25",
+      "end": "2028-03-26",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2028-03-27",
+      "end": "2028-03-29",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-03-30",
+      "end": "2028-03-30",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-03-31",
+      "end": "2028-04-02",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2028-04-03",
+      "end": "2028-04-05",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-04-06",
+      "end": "2028-04-06",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-04-07",
+      "end": "2028-04-09",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2028-04-10",
+      "end": "2028-04-12",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-04-13",
+      "end": "2028-04-13",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-04-14",
+      "end": "2028-04-14",
+      "custodian": "dad",
+      "reason": "noschool_day"
+    },
+    {
+      "start": "2028-04-15",
+      "end": "2028-04-16",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2028-04-17",
+      "end": "2028-04-19",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-04-20",
+      "end": "2028-04-20",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-04-21",
+      "end": "2028-04-23",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2028-04-24",
+      "end": "2028-04-26",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-04-27",
+      "end": "2028-04-27",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-04-28",
+      "end": "2028-04-28",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-04-29",
+      "end": "2028-04-30",
+      "custodian": "mom",
+      "reason": "mom_weekend"
+    },
+    {
+      "start": "2028-05-01",
+      "end": "2028-05-03",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-05-04",
+      "end": "2028-05-04",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-05-05",
+      "end": "2028-05-07",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2028-05-08",
+      "end": "2028-05-10",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-05-11",
+      "end": "2028-05-11",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-05-12",
+      "end": "2028-05-14",
+      "custodian": "mom",
+      "reason": "mothers_day"
+    },
+    {
+      "start": "2028-05-15",
+      "end": "2028-05-17",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-05-18",
+      "end": "2028-05-18",
+      "custodian": "dad",
+      "reason": "espo_thursday"
+    },
+    {
+      "start": "2028-05-19",
+      "end": "2028-05-21",
+      "custodian": "dad",
+      "reason": "espo_weekend"
+    },
+    {
+      "start": "2028-05-22",
+      "end": "2028-05-24",
+      "custodian": "mom",
+      "reason": "regular_school_day"
+    },
+    {
+      "start": "2028-05-25",
+      "end": "2028-06-15",
+      "custodian": "mom",
+      "reason": "summer_mom_before_dad"
+    },
+    {
+      "start": "2028-06-16",
+      "end": "2028-06-18",
+      "custodian": "dad",
+      "reason": "fathers_day"
+    },
+    {
+      "start": "2028-06-19",
+      "end": "2028-06-30",
+      "custodian": "mom",
+      "reason": "summer_mom_before_dad"
+    },
+    {
+      "start": "2028-07-01",
+      "end": "2028-07-30",
       "custodian": "dad",
       "reason": "summer_dad_30_days"
     }

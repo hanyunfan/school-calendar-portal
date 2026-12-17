@@ -6,7 +6,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from geocode_district import geocode, search_district, cache_district
 from calendar_fetcher_parser import DataNormalizer
 from calendar_fetcher_parser.fetch_district_ics import (
-    fetch_noschool_events, build_noschool_labels, NoCalendarSourceError,
+    fetch_noschool_events, fetch_from_pdf, build_noschool_labels,
+    NoCalendarSourceError,
 )
 from calendar_fetcher_parser.district_ics_registry import get_ics_url
 from custody_interval_calculator import (
@@ -142,6 +143,23 @@ def _school_year_dates(sy_label: str):
     return sy_start, sy_end
 
 
+def _find_year_pdf(sy_label: str):
+    """
+    Locate a locally stored district calendar PDF for a school year.
+
+    Used when the district ICS feed has no events for that year yet — the file
+    name just needs to contain the school-year label, e.g.
+    data/raw/pdf/rrisd_2027-2028.pdf.
+    """
+    pdf_dir = os.path.join(DATA_DIR, "raw", "pdf")
+    if not os.path.isdir(pdf_dir):
+        return None
+    for fname in sorted(os.listdir(pdf_dir)):
+        if fname.lower().endswith(".pdf") and sy_label in fname:
+            return os.path.join(pdf_dir, fname)
+    return None
+
+
 # ─── Calendar building ────────────────────────────────────────────────────────
 
 def build_calendar_for_district(district: str, calendar_page_url: str = ""):
@@ -172,6 +190,17 @@ def build_calendar_for_district(district: str, calendar_page_url: str = ""):
              "summer":       {"start": "2027-05-28", "end": "2027-08-16",
                               "label": {"en": "Summer Break",      "cn": "暑假"}},
          }},
+        {"label": "2027-2028", "start": "2027-08-18", "end": "2028-05-25",
+         "breaks": {
+             "thanksgiving": {"start": "2027-11-22", "end": "2027-11-28",
+                              "label": {"en": "Thanksgiving Break", "cn": "感恩节假期"}},
+             "christmas":    {"start": "2027-12-17", "end": "2028-01-03",
+                              "label": {"en": "Christmas Break",   "cn": "圣诞假期"}},
+             "spring":       {"start": "2028-03-13", "end": "2028-03-17",
+                              "label": {"en": "Spring Break",     "cn": "春假"}},
+             "summer":       {"start": "2028-05-26", "end": "2028-08-16",
+                              "label": {"en": "Summer Break",      "cn": "暑假"}},
+         }},
     ]
 
     for sy in school_years:
@@ -185,11 +214,22 @@ def build_calendar_for_district(district: str, calendar_page_url: str = ""):
                 school_year_end=sy_end,
                 calendar_page_url=calendar_page_url,
             )
-            sy["noschool_days"] = build_noschool_labels(events)
             print(f"[ICS] Found {len(events)} noschool days for {label}")
         except NoCalendarSourceError as e:
             print(f"[WARN] Could not fetch ICS for {label}: {e}")
-            sy["noschool_days"] = []
+            events = []
+
+        if not events:
+            pdf_path = _find_year_pdf(label)
+            if pdf_path:
+                print(f"[PDF] No ICS events for {label}; falling back to {pdf_path}")
+                try:
+                    events = fetch_from_pdf(district, pdf_path, sy_start, sy_end)
+                    print(f"[PDF] Found {len(events)} noschool days for {label}")
+                except NoCalendarSourceError as e:
+                    print(f"[WARN] PDF fallback failed for {label}: {e}")
+
+        sy["noschool_days"] = build_noschool_labels(events)
 
     for sy in school_years:
         normalizer.add_school_year(

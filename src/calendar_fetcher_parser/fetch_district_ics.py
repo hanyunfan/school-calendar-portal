@@ -262,15 +262,138 @@ def build_noschool_labels(events: list[dict]) -> list[dict]:
     ]
 
 
-# ─── Stub: PDF fallback (to be implemented per district) ────────────────
+# ─── PDF fallback (district calendar PDF legend) ────────────────────────
 
-def fetch_from_pdf(district: str, pdf_url: str, school_year_start: date,
-                  school_year_end: date) -> list[dict]:
+_ENGLISH_MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+]
+_PDF_STOP_MARKERS = ("escuela", "roundrockisd", "actualizado", "updated")
+_ENTRY_RE = re.compile(r"(\d{1,2})(?:-(\d{1,2}))?:\s*(\S.*)$")
+_LEADING_GRID_RE = re.compile(r"^(?:\d{1,2}\s+)+")
+
+
+def _pdf_text(pdf_path: str) -> str:
+    """Extract layout-preserving text from a PDF (pdftotext -layout)."""
+    import subprocess
+    try:
+        out = subprocess.run(
+            ["pdftotext", "-layout", pdf_path, "-"],
+            capture_output=True, text=True, check=False,
+        )
+    except FileNotFoundError as e:
+        raise NoCalendarSourceError(f"pdftotext not available: {e}")
+    if out.returncode != 0 or not out.stdout.strip():
+        raise NoCalendarSourceError(
+            f"pdftotext failed for {pdf_path}: {out.stderr.strip()[:200]}"
+        )
+    return out.stdout
+
+
+def parse_pdf_legend(text: str, start_year: int) -> list[dict]:
     """
-    Download PDF and extract noschool dates.
-    Currently a stub — implement with pdfminer or PyPDF2 per district.
+    Parse the right-hand legend column of a district calendar PDF.
+
+    Layout (pdftotext -layout): the month grids occupy the left ~90 columns and
+    the event legend sits in the right column, e.g.
+
+        August
+        9-17: Staff Dev./Prep.
+        18: First Day for Students
+        8: Student Holiday/Staff Dev./
+           Conference Day          <- wrapped continuation line
+
+    Grid day numbers bleed into the legend column, so entries are located by
+    their ``D:`` / ``D-D:`` prefix rather than by column position, and wrapped
+    lines are appended to the previous entry.
     """
-    raise NoCalendarSourceError(
-        f"PDF fallback not yet implemented for '{district}'. "
-        f"Please add ICS support to district_ics_registry.py."
-    )
+    import unicodedata
+
+    entries: list[dict] = []
+    month: str | None = None
+    started = False
+
+    for raw in text.split("\n"):
+        tail = unicodedata.normalize("NFKC", raw[90:]).strip()
+        if not tail:
+            continue
+        low = tail.lower()
+        if started and any(m in low for m in _PDF_STOP_MARKERS):
+            break  # footer / second-language section
+        if not started:
+            if tail in _ENGLISH_MONTHS:
+                started, month = True, tail
+            continue
+
+        if re.fullmatch(r"[\d\s]+", tail):
+            continue  # stray month-grid day numbers, not legend text
+
+        m = _ENTRY_RE.search(tail)
+        if m:
+            day1, day2, summary = m.group(1), m.group(2), m.group(3).strip()
+            entries.append({
+                "month": month,
+                "day": int(day1),
+                "end_day": int(day2) if day2 else None,
+                "summary": summary,
+            })
+            continue
+
+        stripped = _LEADING_GRID_RE.sub("", tail).strip()
+        if stripped in _ENGLISH_MONTHS:
+            month = stripped
+        elif entries and stripped:
+            entries[-1]["summary"] += " " + stripped
+
+    results = []
+    for e in entries:
+        if e["month"] is None:
+            continue
+        m_idx = _ENGLISH_MONTHS.index(e["month"]) + 1
+        year = start_year if m_idx >= 8 else start_year + 1
+        try:
+            d1 = date(year, m_idx, e["day"])
+        except ValueError:
+            continue
+        d2 = None
+        if e["end_day"]:
+            try:
+                d2 = date(year, m_idx, e["end_day"])
+            except ValueError:
+                d2 = None
+        results.append({
+            "date": d1.isoformat(),
+            "end_date": d2.isoformat() if d2 else None,
+            "summary": e["summary"],
+            "dtstart": d1.strftime("%Y%m%d"),
+            "dtend": d2.strftime("%Y%m%d") if d2 else "",
+        })
+    return results
+
+
+def fetch_from_pdf(district: str, pdf_path: str, school_year_start: date,
+                   school_year_end: date) -> list[dict]:
+    """
+    Extract noschool days from a district calendar PDF (legend column).
+
+    Used when the district's ICS feed has no events for a school year yet.
+    `pdf_path` is a local path; `school_year_start` supplies the year for
+    Aug-Dec entries (Jan-Jul entries use start_year + 1).
+    """
+    if not os.path.exists(pdf_path):
+        raise NoCalendarSourceError(f"PDF not found: {pdf_path}")
+
+    start_year = school_year_start.year if school_year_start.month >= 7 \
+        else school_year_start.year - 1
+    events = parse_pdf_legend(_pdf_text(pdf_path), start_year)
+
+    results = []
+    for ev in events:
+        if not _is_noschool(ev["summary"]):
+            continue
+        d1 = date.fromisoformat(ev["date"])
+        if school_year_start <= d1 <= school_year_end:
+            results.append(ev)
+
+    results.sort(key=lambda x: x["date"])
+    return results
